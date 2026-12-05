@@ -21,10 +21,12 @@ architecture arch of alu is
     signal db_bar : std_logic_vector(n - 1 downto 0);
     signal au_out : std_logic_vector(n - 1 downto 0);
     signal lu_out : std_logic_vector(n - 1 downto 0);
+    signal ac_bar : std_logic_vector(n - 1 downto 0);
+    
     
 begin
-    db_bar <= not db;
-
+	db_bar <= not db;
+    ac_bar <= not ac;
     arithmetic_mux2 : mux2
         generic map (
             n => n
@@ -60,7 +62,7 @@ begin
             s    => au_out,
             cout => open
         );
-
+    
     logic_mux4 : mux4
         generic map (
             n => n
@@ -69,7 +71,7 @@ begin
             a   => ac and db,
             b   => ac or db,
             c   => ac xor db,
-            d   => not ac,
+            d   => ac_bar,
             sel => alus(5) & alus(6),
             y   => lu_out
         );
