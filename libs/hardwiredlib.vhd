@@ -27,4 +27,14 @@ package hardwiredlib is
             count : out std_logic_vector(N - 1 downto 0)
         );
     end component counter_nbit;
+
+    component control_logic is
+        port (
+            instr : in  std_logic_vector(15 downto 0);
+            t     : in  std_logic_vector(7 downto 0);
+            inc   : out std_logic;
+            clr   : out std_logic;
+            mOPs  : out std_logic_vector(26 downto 0)
+        );
+    end component control_logic;
 end package hardwiredlib;
