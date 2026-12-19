@@ -22,7 +22,7 @@ begin
     process (clk)
     begin
         if rising_edge(clk) then
-            if rst = '0' then
+            if rst = '1' then
                 count_reg <= (others => '0');
             elsif inc = '1' then
                 count_reg <= count_reg + 1;

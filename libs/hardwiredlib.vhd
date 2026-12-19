@@ -32,6 +32,7 @@ package hardwiredlib is
         port (
             instr : in  std_logic_vector(15 downto 0);
             t     : in  std_logic_vector(7 downto 0);
+            z     : in  std_logic;
             inc   : out std_logic;
             clr   : out std_logic;
             mOPs  : out std_logic_vector(26 downto 0)
